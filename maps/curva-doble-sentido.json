@@ -1,0 +1,42 @@
+{
+  "format": "SimTrrafic",
+  "version": 4,
+  "name": "Curva · ida y vuelta",
+  "columns": 12,
+  "rows": 12,
+  "variedRoutes": true,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 1,
+      "row": 7,
+      "kind": "access"
+    },
+    {
+      "id": 2,
+      "column": 7,
+      "row": 7,
+      "kind": "curve"
+    },
+    {
+      "id": 3,
+      "column": 7,
+      "row": 1,
+      "kind": "access"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 1,
+      "to": 2,
+      "twoWay": true
+    },
+    {
+      "id": 2,
+      "from": 2,
+      "to": 3,
+      "twoWay": true
+    }
+  ]
+}

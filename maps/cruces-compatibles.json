@@ -1,0 +1,75 @@
+{
+  "format": "SimTrrafic",
+  "version": 4,
+  "name": "Cruces · paso simultáneo",
+  "columns": 10,
+  "rows": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 4,
+      "row": 4,
+      "kind": "crossing",
+      "signal": {
+        "custom": true,
+        "greenNS": 2400,
+        "greenEO": 2400,
+        "allRed": 250,
+        "offset": 600,
+        "first": "ns",
+        "adaptive": false
+      }
+    },
+    {
+      "id": 2,
+      "column": 1,
+      "row": 4,
+      "kind": "access"
+    },
+    {
+      "id": 3,
+      "column": 7,
+      "row": 4,
+      "kind": "access"
+    },
+    {
+      "id": 4,
+      "column": 4,
+      "row": 1,
+      "kind": "access"
+    },
+    {
+      "id": 5,
+      "column": 4,
+      "row": 7,
+      "kind": "access"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 2,
+      "to": 1,
+      "twoWay": true
+    },
+    {
+      "id": 2,
+      "from": 1,
+      "to": 3,
+      "twoWay": true
+    },
+    {
+      "id": 3,
+      "from": 4,
+      "to": 1,
+      "twoWay": true
+    },
+    {
+      "id": 4,
+      "from": 1,
+      "to": 5,
+      "twoWay": true
+    }
+  ],
+  "variedRoutes": true
+}

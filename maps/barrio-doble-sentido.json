@@ -1,0 +1,111 @@
+{
+  "format": "SimTrrafic",
+  "version": 4,
+  "name": "Barrio · ida y vuelta",
+  "columns": 16,
+  "rows": 12,
+  "variedRoutes": true,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 1,
+      "row": 9,
+      "kind": "access"
+    },
+    {
+      "id": 2,
+      "column": 7,
+      "row": 9,
+      "kind": "curve"
+    },
+    {
+      "id": 3,
+      "column": 7,
+      "row": 1,
+      "kind": "access"
+    },
+    {
+      "id": 4,
+      "column": 1,
+      "row": 5,
+      "kind": "access"
+    },
+    {
+      "id": 5,
+      "column": 7,
+      "row": 5,
+      "kind": "crossing"
+    },
+    {
+      "id": 6,
+      "column": 13,
+      "row": 5,
+      "kind": "access"
+    },
+    {
+      "id": 7,
+      "column": 10,
+      "row": 1,
+      "kind": "access"
+    },
+    {
+      "id": 8,
+      "column": 10,
+      "row": 5,
+      "kind": "crossing",
+      "signal": {
+        "custom": true,
+        "greenNS": 1200,
+        "greenEO": 2200,
+        "allRed": 250,
+        "offset": 500,
+        "first": "eo",
+        "adaptive": false
+      }
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 1,
+      "to": 2,
+      "twoWay": true
+    },
+    {
+      "id": 2,
+      "from": 2,
+      "to": 5,
+      "twoWay": true
+    },
+    {
+      "id": 3,
+      "from": 5,
+      "to": 3,
+      "twoWay": true
+    },
+    {
+      "id": 4,
+      "from": 4,
+      "to": 5,
+      "twoWay": true
+    },
+    {
+      "id": 5,
+      "from": 5,
+      "to": 8,
+      "twoWay": true
+    },
+    {
+      "id": 6,
+      "from": 8,
+      "to": 6,
+      "twoWay": true
+    },
+    {
+      "id": 7,
+      "from": 7,
+      "to": 8,
+      "twoWay": true
+    }
+  ]
+}
