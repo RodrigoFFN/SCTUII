@@ -1,0 +1,61 @@
+{
+  "format": "SimTrrafic",
+  "version": 1,
+  "name": "Un cruce",
+  "columns": 10,
+  "rows": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 4,
+      "row": 4,
+      "kind": "crossing"
+    },
+    {
+      "id": 2,
+      "column": 1,
+      "row": 4,
+      "kind": "entry"
+    },
+    {
+      "id": 3,
+      "column": 7,
+      "row": 4,
+      "kind": "exit"
+    },
+    {
+      "id": 4,
+      "column": 4,
+      "row": 1,
+      "kind": "entry"
+    },
+    {
+      "id": 5,
+      "column": 4,
+      "row": 7,
+      "kind": "exit"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 2,
+      "to": 1
+    },
+    {
+      "id": 2,
+      "from": 1,
+      "to": 3
+    },
+    {
+      "id": 3,
+      "from": 4,
+      "to": 1
+    },
+    {
+      "id": 4,
+      "from": 1,
+      "to": 5
+    }
+  ]
+}
