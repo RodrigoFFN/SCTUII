@@ -1,0 +1,70 @@
+{
+  "format": "SimTrrafic",
+  "version": 5,
+  "name": "Rotonda y avenidas",
+  "columns": 18,
+  "rows": 18,
+  "variedRoutes": true,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 8,
+      "row": 8,
+      "kind": "roundabout"
+    },
+    {
+      "id": 2,
+      "column": 1,
+      "row": 8,
+      "kind": "access"
+    },
+    {
+      "id": 3,
+      "column": 15,
+      "row": 8,
+      "kind": "access"
+    },
+    {
+      "id": 4,
+      "column": 8,
+      "row": 1,
+      "kind": "access"
+    },
+    {
+      "id": 5,
+      "column": 8,
+      "row": 15,
+      "kind": "access"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 2,
+      "to": 1,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 2,
+      "from": 1,
+      "to": 3,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 3,
+      "from": 4,
+      "to": 1,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 4,
+      "from": 1,
+      "to": 5,
+      "twoWay": true,
+      "lanes": 2
+    }
+  ]
+}

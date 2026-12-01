@@ -1,0 +1,135 @@
+{
+  "format": "SimTrrafic",
+  "version": 5,
+  "name": "Red de curvas con rotonda",
+  "columns": 20,
+  "rows": 15,
+  "variedRoutes": true,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 1,
+      "row": 1,
+      "kind": "entry"
+    },
+    {
+      "id": 2,
+      "column": 12,
+      "row": 1,
+      "kind": "curve"
+    },
+    {
+      "id": 3,
+      "column": 12,
+      "row": 9,
+      "kind": "curve"
+    },
+    {
+      "id": 4,
+      "column": 2,
+      "row": 9,
+      "kind": "curve"
+    },
+    {
+      "id": 5,
+      "column": 2,
+      "row": 4,
+      "kind": "curve"
+    },
+    {
+      "id": 6,
+      "column": 8,
+      "row": 4,
+      "kind": "exit"
+    },
+    {
+      "id": 7,
+      "column": 12,
+      "row": 6,
+      "kind": "crossing"
+    },
+    {
+      "id": 8,
+      "column": 17,
+      "row": 6,
+      "kind": "entry"
+    },
+    {
+      "id": 9,
+      "column": 7,
+      "row": 9,
+      "kind": "roundabout"
+    },
+    {
+      "id": 10,
+      "column": 7,
+      "row": 13,
+      "kind": "entry"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 1,
+      "to": 2,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 2,
+      "from": 2,
+      "to": 7,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 3,
+      "from": 7,
+      "to": 3,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 4,
+      "from": 3,
+      "to": 9,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 5,
+      "from": 9,
+      "to": 4,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 6,
+      "from": 4,
+      "to": 5,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 7,
+      "from": 5,
+      "to": 6,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 8,
+      "from": 8,
+      "to": 7,
+      "twoWay": false,
+      "lanes": 1
+    },
+    {
+      "id": 9,
+      "from": 10,
+      "to": 9,
+      "twoWay": false,
+      "lanes": 1
+    }
+  ]
+}

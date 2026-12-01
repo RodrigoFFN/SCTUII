@@ -1,0 +1,118 @@
+{
+  "format": "SimTrrafic",
+  "version": 5,
+  "name": "Avenida, rotonda y semáforos",
+  "columns": 28,
+  "rows": 20,
+  "variedRoutes": true,
+  "nodes": [
+    {
+      "id": 1,
+      "column": 7,
+      "row": 9,
+      "kind": "roundabout"
+    },
+    {
+      "id": 2,
+      "column": 19,
+      "row": 9,
+      "kind": "crossing",
+      "signal": {
+        "custom": true,
+        "greenNS": 1400,
+        "greenEO": 2400,
+        "allRed": 250,
+        "offset": 350,
+        "first": "eo",
+        "adaptive": false
+      }
+    },
+    {
+      "id": 3,
+      "column": 1,
+      "row": 9,
+      "kind": "access"
+    },
+    {
+      "id": 4,
+      "column": 25,
+      "row": 9,
+      "kind": "access"
+    },
+    {
+      "id": 5,
+      "column": 7,
+      "row": 2,
+      "kind": "access"
+    },
+    {
+      "id": 6,
+      "column": 7,
+      "row": 16,
+      "kind": "access"
+    },
+    {
+      "id": 7,
+      "column": 19,
+      "row": 2,
+      "kind": "access"
+    },
+    {
+      "id": 8,
+      "column": 19,
+      "row": 16,
+      "kind": "access"
+    }
+  ],
+  "roads": [
+    {
+      "id": 1,
+      "from": 3,
+      "to": 1,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 2,
+      "from": 1,
+      "to": 2,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 3,
+      "from": 2,
+      "to": 4,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 4,
+      "from": 5,
+      "to": 1,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 5,
+      "from": 1,
+      "to": 6,
+      "twoWay": true,
+      "lanes": 2
+    },
+    {
+      "id": 6,
+      "from": 7,
+      "to": 2,
+      "twoWay": true,
+      "lanes": 1
+    },
+    {
+      "id": 7,
+      "from": 2,
+      "to": 8,
+      "twoWay": true,
+      "lanes": 1
+    }
+  ]
+}
