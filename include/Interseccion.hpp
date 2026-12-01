@@ -49,7 +49,8 @@ public:
     // Reserva atomica de la zona critica: solo un vehiculo cruza a la vez.
     // La transicion de fase espera a que este cruce finalice.
     bool cruzar(Eje eje, std::chrono::milliseconds duracion,
-                const std::function<void()>& alIniciar = {}) {
+                const std::function<void()>& alIniciar = {},
+                const std::function<bool(std::chrono::milliseconds)>& esperar = {}) {
         std::unique_lock<std::mutex> bloqueo(mutex_);
         disponible_.wait(bloqueo, [this, eje] {
             return cancelado_ || (!ocupado_ && luzDe(eje) == Luz::Verde);
@@ -57,10 +58,12 @@ public:
         if (cancelado_) return false;
         ocupado_ = true;
         bloqueo.unlock();
+        bool completado = true;
         try {
             // El observador se ejecuta sin el mutex de la interseccion.
             if (alIniciar) alIniciar();
-            std::this_thread::sleep_for(duracion);
+            if (esperar) completado = !esperar(duracion);
+            else std::this_thread::sleep_for(duracion);
         } catch (...) {
             bloqueo.lock();
             ocupado_ = false;
@@ -72,7 +75,7 @@ public:
         ocupado_ = false;
         bloqueo.unlock();
         disponible_.notify_all();
-        return true;
+        return completado;
     }
 
     void cancelar() {

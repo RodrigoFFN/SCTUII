@@ -9,12 +9,11 @@
 #include <exception>
 #include <future>
 #include <iostream>
+#include <map>
 #include <string>
 #include <thread>
 #include <utility>
 #include <vector>
-
-using RelojSimulacion = std::chrono::steady_clock;
 
 namespace {
 const char* nombreEje(Eje eje) {
@@ -40,13 +39,12 @@ Simulador::Simulador(ConfiguracionSimulacion config,
 }
 
 bool Simulador::esperarOParar(std::chrono::milliseconds duracion) const {
-    std::unique_lock<std::mutex> bloqueo(mutexParada_);
-    return avisoParada_.wait_for(bloqueo, duracion, [this] { return parar_.load(); });
+    return reloj_->esperarPor(duracion);
 }
 
 void Simulador::solicitarDetencion() const {
     parar_.store(true);
-    avisoParada_.notify_all();
+    reloj_->detener();
     std::shared_ptr<Interseccion> activo;
     {
         std::lock_guard<std::mutex> bloqueo(mutexInterseccion_);
@@ -63,7 +61,8 @@ ResumenEstadisticas Simulador::ejecutar() const {
     std::mutex mutexSalida;
     std::mutex mutexPublicacion;
     std::mutex mutexLlegadas;
-    const auto inicio = RelojSimulacion::now();
+    reloj_->iniciar();
+    std::map<int, long long> llegadasSimuladas;
     const int cantidad = config_.vehiculosPorEje;
     const int total = cantidad * 2;
 
@@ -80,9 +79,7 @@ ResumenEstadisticas Simulador::ejecutar() const {
             std::cout << mensaje << '\n';
         }
         if (observador_) {
-            const int transcurridos = static_cast<int>(
-                std::chrono::duration_cast<std::chrono::milliseconds>(
-                    RelojSimulacion::now() - inicio).count());
+            const int transcurridos = static_cast<int>(reloj_->tiempoMs());
             observador_({tipo, eje, id, mensaje, transcurridos, tipoVehiculo},
                         estadisticas.resumenFinal(), interseccion->estado());
         }
@@ -98,6 +95,7 @@ ResumenEstadisticas Simulador::ejecutar() const {
                 // Publicar la llegada antes de notificar visualmente su cruce.
                 std::lock_guard<std::mutex> orden(mutexLlegadas);
                 if (carril.agregar(vehiculo)) {
+                    llegadasSimuladas[vehiculo.id] = reloj_->tiempoMs();
                     estadisticas.registrarGenerado(eje);
                     publicar("llegada", eje, vehiculo.id,
                              "[LLEGADA] " + std::string(nombreEje(eje)) +
@@ -119,10 +117,13 @@ ResumenEstadisticas Simulador::ejecutar() const {
                 publicar("cruce", eje, vehiculo->id,
                          "[CRUCE] " + std::string(nombreEje(eje)) +
                          " | Vehiculo #" + std::to_string(vehiculo->id));
-            }))
+            }, [&](std::chrono::milliseconds duracion) { return esperarOParar(duracion); }))
                 break;
-            const auto transcurridos = std::chrono::duration_cast<std::chrono::milliseconds>(
-                RelojSimulacion::now() - vehiculo->llegada).count();
+            long long transcurridos;
+            {
+                std::lock_guard<std::mutex> orden(mutexLlegadas);
+                transcurridos = reloj_->tiempoMs() - llegadasSimuladas.at(vehiculo->id);
+            }
             // El tiempo de cola se estima restando el tiempo de ocupacion.
             estadisticas.registrarEspera(eje,
                 std::max<std::int64_t>(0, transcurridos - config_.tiempoCruceMs));
@@ -200,6 +201,7 @@ ResumenEstadisticas Simulador::ejecutar() const {
     }
     permiso.set_value(!falloCreacion);
     for (auto& hilo : hilos) hilo.join();
+    reloj_->detener();
 
     {
         std::lock_guard<std::mutex> bloqueo(mutexInterseccion_);

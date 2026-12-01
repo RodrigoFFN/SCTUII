@@ -2,6 +2,8 @@
 
 #include "ConfiguracionSimulacion.hpp"
 #include "Eventos.hpp"
+#include "RelojVirtual.hpp"
+#include <memory>
 
 #include <chrono>
 #include <iomanip>
@@ -39,9 +41,11 @@ public:
                 ejecutando_ ? elapsedUnsafe() : duracionFinalMs_, error_};
     }
 
-    void iniciar(const ConfiguracionSimulacion& configuracion) {
+    void iniciar(const ConfiguracionSimulacion& configuracion,
+                 std::shared_ptr<RelojVirtual> reloj = {}) {
         std::lock_guard<std::mutex> bloqueo(mutex_);
         config_ = configuracion;
+        reloj_ = std::move(reloj);
         resumen_ = {};
         estado_ = {Luz::Rojo, Luz::Rojo, false};
         historial_.clear();
@@ -197,10 +201,12 @@ public:
 
 private:
     long long elapsedUnsafe() const {
+        if (reloj_) return reloj_->tiempoMs();
         return std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - inicio_).count();
     }
     mutable std::mutex mutex_;
+    std::shared_ptr<RelojVirtual> reloj_;
     ConfiguracionSimulacion config_{};
     ResumenEstadisticas resumen_{};
     EstadoInterseccion estado_{Luz::Rojo, Luz::Rojo, false};
