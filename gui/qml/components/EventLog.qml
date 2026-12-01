@@ -6,19 +6,27 @@ Rectangle {
     id: root
     required property var design
     signal exportRequested()
-    property bool collapsed: false
+    property bool collapsed: true
+    property bool userCollapsed: false
+    Connections {target:simulation;function onEventsChanged(){if(simulation.eventCount===0){root.collapsed=true;root.userCollapsed=false}else if(!root.userCollapsed)root.collapsed=false}}
     color: design.panel; border.color: design.border; radius: 4
     component Cell: Label { font.pixelSize: 11; elide: Text.ElideRight; color: root.design.muted; verticalAlignment: Text.AlignVCenter }
     ColumnLayout {
         anchors.fill: parent; anchors.margins: 1; spacing: 0
         RowLayout {
-            Layout.fillWidth: true; Layout.preferredHeight: 38; Layout.leftMargin: 10; Layout.rightMargin: 8; spacing: 8
+            Layout.fillWidth: true; Layout.preferredHeight: 44; Layout.leftMargin: 10; Layout.rightMargin: 8; spacing: 8
             Label { text: "Bitácora"; font.pixelSize: 14; font.weight: Font.DemiBold; color: root.design.text }
             Label { text: simulation.eventCount+" eventos"; font.pixelSize: 11; color: root.design.muted }
             Item { Layout.fillWidth: true }
-            UiCheckBox { design: root.design; id: follow; text: "Seguir"; checked: true; font.pixelSize: 11; onToggled: if (checked) log.positionViewAtBeginning() }
-            UiButton { objectName: "exportButton"; design: root.design; text: "Exportar CSV"; Layout.preferredHeight: 27; enabled: simulation.eventCount>0; onClicked: root.exportRequested() }
-            UiButton { objectName: "collapseLog"; design: root.design; text: root.collapsed ? "+" : "−"; implicitWidth: 28; Layout.preferredWidth: 28; Layout.preferredHeight: 27; Accessible.name: root.collapsed ? "Expandir bitácora" : "Plegar bitácora"; onClicked: root.collapsed=!root.collapsed }
+
+            UiButton { objectName: "exportButton"; design: root.design; text: "Exportar CSV"; Layout.preferredHeight: 32; enabled: simulation.eventCount>0; onClicked: root.exportRequested() }
+            UiButton { objectName: "collapseLog"; design: root.design; text: root.collapsed ? "+" : "−"; implicitWidth: 32; Layout.preferredWidth: 32; Layout.preferredHeight: 32; Accessible.name: root.collapsed ? "Expandir bitácora" : "Plegar bitácora"; onClicked: {root.collapsed=!root.collapsed;root.userCollapsed=root.collapsed} }
+        }
+        RowLayout {
+            visible:!root.collapsed;Layout.fillWidth:true;Layout.leftMargin:10;Layout.rightMargin:10;spacing:8
+            UiComboBox {objectName:"eventFilterBox";design:root.design;Layout.preferredWidth:185;model:["Todos los eventos","Choques / incidentes","Semáforos"];currentIndex:simulation.eventFilter;onActivated:function(index){simulation.eventFilter=index};Accessible.name:"Filtrar bitácora";tooltipText:"Filtra la vista; Exportar CSV conserva todos los eventos."}
+            Label {text:log.count+" visibles";color:root.design.muted;font.pixelSize:11;Layout.fillWidth:true}
+            UiCheckBox {id:follow;design:root.design;text:"Seguir";checked:true;onToggled:if(checked)log.positionViewAtBeginning();tooltipText:"Mantén a la vista los eventos más recientes."}
         }
         Rectangle {
             visible: !root.collapsed; Layout.fillWidth: true; Layout.preferredHeight: 25; color: root.design.surface
@@ -39,7 +47,7 @@ Rectangle {
             onCountChanged: if (follow && follow.checked) positionViewAtBeginning()
             onMovementStarted: follow.checked=false
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+            ScrollBar.vertical: ScrollBar { policy: log.contentHeight > log.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
             delegate: Rectangle {
                 required property int eventTime
                 required property string eventType
@@ -57,7 +65,7 @@ Rectangle {
                     Cell { text: eventDescription; color: root.design.text; Layout.fillWidth: true; ToolTip.visible: hover.hovered && truncated; ToolTip.text: text; HoverHandler { id: hover } }
                 }
             }
-            Label { anchors.centerIn: parent; visible: log.count===0; text: "Inicia una simulación para registrar eventos."; color: root.design.muted; font.pixelSize: 12 }
+            Label { anchors.centerIn: parent; visible: log.count===0; text: simulation.eventCount>0?"Sin eventos para este filtro.":"Inicia una simulación para registrar eventos."; color: root.design.muted; font.pixelSize: 12 }
         }
     }
 }

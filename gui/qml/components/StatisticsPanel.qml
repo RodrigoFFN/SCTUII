@@ -6,15 +6,24 @@ Rectangle {
     id: root
     required property var design
     property int plannedVehicles: 12
+    property int lastSelectedId: 0
+    Connections {target:simulation;function onVehicleSelectionChanged(){var id=simulation.selectedVehicle.id || 0;if(id!==root.lastSelectedId){root.lastSelectedId=id;Qt.callLater(function(){scroll.contentItem.contentY=0})}}}
     readonly property int expected: simulation.status.running || simulation.status.finished ? simulation.status.expected : plannedVehicles
     color: design.panel
-    component Metric: RowLayout {
-        id: metric
+    component Metric: ColumnLayout {
+        id:metric
         required property string label
         required property string value
-        Layout.fillWidth: true; spacing: 5
-        Label { text: metric.label; color: root.design.muted; Layout.fillWidth: true; font.pixelSize: 12 }
-        Label { text: metric.value; color: root.design.text; font.pixelSize: 20; font.weight: Font.DemiBold }
+        property string tooltipText: label
+        Layout.fillWidth:true;spacing:2
+        Label {text:metric.label;color:root.design.muted;font.pixelSize:11;Layout.fillWidth:true;wrapMode:Text.WordWrap}
+        Label {text:metric.value;color:root.design.text;font.pixelSize:18;font.weight:Font.DemiBold}
+        HoverHandler {id:metricHover}
+        ToolTip.visible:metricHover.hovered
+        ToolTip.text:tooltipText
+        ToolTip.delay:400
+        Accessible.name:label+": "+value
+        Accessible.description:tooltipText
     }
     component AxisStats: ColumnLayout {
         id: axisItem
@@ -34,36 +43,68 @@ Rectangle {
         Label { text: "Espera media: "+Math.round(axisItem.wait)+" ms"; font.pixelSize: 11; color: root.design.muted }
     }
     ScrollView {
-        id: scroll
+        id: scroll; objectName:"statisticsScroll"
         anchors.fill: parent; anchors.margins: 16; contentWidth: availableWidth; clip: true
+        rightPadding:8
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ScrollBar.vertical.policy:contentHeight>height?ScrollBar.AlwaysOn:ScrollBar.AlwaysOff
         ColumnLayout {
-            width: scroll.availableWidth; spacing: 12
+            width: scroll.availableWidth; spacing: 8
+            VehicleInspector {objectName:"vehicleInspector";design:root.design;Layout.fillWidth:true;visible:simulation.mapEditor.active && !!simulation.selectedVehicle.id}
+
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: "Resultados"; font.pixelSize: 16; font.weight: Font.DemiBold; color: root.design.text; Layout.fillWidth: true }
-                Label { text: "02"; color: root.design.muted; font.pixelSize: 11 }
+
             }
-            Label { text: "VEHÍCULOS ATENDIDOS"; font.pixelSize: 10; font.letterSpacing: 1; color: root.design.muted; Layout.topMargin: 6 }
+            Label { text: simulation.mapEditor.active ? "VIAJES COMPLETADOS" : "VEHÍCULOS ATENDIDOS"; font.pixelSize: 10; font.letterSpacing: 1; color: root.design.muted; Layout.topMargin: 6 }
             RowLayout {
                 Layout.fillWidth: true; spacing: 6
                 Label { text: simulation.status.served; color: root.design.text; font.pixelSize: 40; font.weight: Font.Medium }
-                Label { text: "/ "+root.expected; color: root.design.muted; font.pixelSize: 18; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: 7 }
+                Label { objectName:"completedTotal"; text: "/ "+root.expected; color: root.design.muted; font.pixelSize: 18; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: 7 }
                 Item { Layout.fillWidth: true }
-                Label { text: Math.round(100*simulation.status.served/Math.max(1,root.expected))+" %"; color: root.design.accent; font.pixelSize: 12 }
+                Label { objectName:"completedPercent"; text: Math.round(100*simulation.status.served/Math.max(1,root.expected))+" %"; color: root.design.accent; font.pixelSize: 12 }
             }
             UiProgressBar { design: root.design; Layout.fillWidth: true; from: 0; to: Math.max(1,root.expected); value: simulation.status.served }
-            Metric { label: "Generados"; value: String(simulation.status.generated) }
-            Metric { label: "Pendientes"; value: String(simulation.status.pending) }
-            Metric { label: "Espera media"; value: Math.round(simulation.status.wait)+" ms" }
+            Label {objectName:"collisionExclusionNote";visible:(simulation.status.excluded || 0)>0;text:simulation.status.excluded+" accidentados · el total se mantiene en "+root.expected;Layout.fillWidth:true;wrapMode:Text.WordWrap;color:root.design.muted;font.pixelSize:11}
+            RowLayout {
+                Layout.fillWidth:true
+                Label {text:"Espera media";color:root.design.muted;Layout.fillWidth:true;font.pixelSize:12}
+                Label {text:(simulation.status.wait/1000).toFixed(2)+" s";color:root.design.text;font.pixelSize:20;font.weight:Font.DemiBold;ToolTip.visible:waitHover.hovered;ToolTip.text:Math.round(simulation.status.wait)+" ms · media de los viajes completados";HoverHandler{id:waitHover}}
+            }
+            Rectangle {
+                visible:simulation.mapEditor.active;Layout.fillWidth:true;implicitHeight:76;radius:4
+                color:(simulation.status.excluded || 0)>0?root.design.warningSurface:root.design.surface
+                ColumnLayout {
+                    anchors.fill:parent;anchors.margins:8;spacing:4
+                    Label {text:(simulation.status.excluded>0?"!  ":"")+"Seguridad e incidentes";color:simulation.status.excluded>0?root.design.warning:root.design.text;font.pixelSize:12;font.weight:Font.DemiBold}
+                    RowLayout {
+                        Layout.fillWidth:true
+                        Metric {label:"Choques";value:String(simulation.status.collisions || 0);tooltipText:"Número de contactos confirmados entre vehículos."}
+                        Metric {label:"Accidentados";value:String(simulation.status.excluded || 0);tooltipText:"Vehículos que chocaron: no completan el viaje y el total previsto se mantiene."}
+                    }
+                }
+            }
+            Label {text:"Flujo y maniobras";color:root.design.text;font.weight:Font.DemiBold;font.pixelSize:12}
+            GridLayout {
+                Layout.fillWidth:true;columns:2;columnSpacing:12;rowSpacing:8
+                Metric {label:"Generados";value:String(simulation.status.generated);tooltipText:"Vehículos que entraron al mapa, incluidos los accidentados."}
+                Metric {label:"Pendientes";value:String(simulation.status.pending);tooltipText:"Vehículos generados que siguen esperando o circulando; no incluye accidentados."}
+                Metric {visible:simulation.mapEditor.active;label:"Pasos por cruces";value:String(simulation.status.crossings || 0);tooltipText:"Un mismo vehículo puede pasar por varios cruces."}
+                Metric {visible:simulation.mapEditor.active;label:"Giros";value:String(simulation.status.turns || 0);tooltipText:"Cambios de dirección realizados según las rutas."}
+                Metric {visible:simulation.mapEditor.active;label:"Cambios de carril";value:String(simulation.status.laneChanges || 0);tooltipText:"Maniobras hacia otro carril para esquivar un bloqueo."}
+                Metric {visible:simulation.mapEditor.active;label:"Retirados";value:String(simulation.status.retired || 0);tooltipText:"Accidentados que ya desaparecieron del mapa; no se suman a completados."}
+            }
             Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: root.design.border; Layout.topMargin: 4; Layout.bottomMargin: 4 }
-            Label { text: "Rendimiento por eje"; font.weight: Font.Medium; color: root.design.text }
+            UiButton {id:axisToggle;objectName:"axisDetailsToggle";property bool expanded:false;design:root.design;variant:"ghost";symbol:expanded?"−":"+";text:"Desglose por eje";Layout.fillWidth:true;onClicked:expanded=!expanded;tooltipText:"Mostrar completados, generados y espera de cada eje de entrada."}
+            ColumnLayout {visible:axisToggle.expanded;Layout.fillWidth:true;spacing:12
             AxisStats { name: "Norte–Sur"; axisColor: root.design.ns; generated: simulation.status.nsGenerated; served: simulation.status.nsServed; wait: simulation.status.nsWait }
             AxisStats { name: "Este–Oeste"; axisColor: root.design.eo; generated: simulation.status.eoGenerated; served: simulation.status.eoServed; wait: simulation.status.eoWait }
+            }
             Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: root.design.border }
             Label { text: "Evolución de atención"; font.weight: Font.Medium; color: root.design.text }
             Canvas {
-                id: graph; Layout.fillWidth: true; Layout.preferredHeight: Math.max(100,Math.min(144,root.height-510))
+                id: graph; objectName:"performanceGraph"; Layout.fillWidth: true; Layout.preferredHeight: 100
                 onWidthChanged: requestPaint(); onHeightChanged: requestPaint()
                 Connections { target: simulation; function onHistoryChanged() { graph.requestPaint() } }
                 onPaint: {
@@ -79,7 +120,7 @@ Rectangle {
                     for(var j=0;j<points.length;j++){var x=l+(r-l)*points[j].time/maxT;var yy=b-(b-t)*points[j].total/maxY;ctx.lineTo(x,j===0?b:b-(b-t)*points[j-1].total/maxY);ctx.lineTo(x,yy)}ctx.stroke()
                 }
             }
-            Label { text: "Acumulado de pasos reales"; color: root.design.muted; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+            IncidentPanel {objectName:"incidentPanel";design:root.design;Layout.fillWidth:true;visible:simulation.mapEditor.active && simulation.incidentIds.length>0}
         }
     }
 }
