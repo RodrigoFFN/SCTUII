@@ -1,0 +1,38 @@
+      Start 12: avenidas_rotondas_motor
+      Start 10: experimentos_viales
+      Start 15: curvas_giros_y_cruces_t
+      Start 14: doble_sentido_motor
+ 1/17 Test #14: doble_sentido_motor ..............   Passed   15.02 sec
+      Start 11: incidentes_motor
+ 2/17 Test #15: curvas_giros_y_cruces_t ..........   Passed   17.61 sec
+      Start 13: cruces_compatibles
+ 3/17 Test #13: cruces_compatibles ...............   Passed    7.35 sec
+      Start 16: mapas_y_simulacion_red
+ 4/17 Test #16: mapas_y_simulacion_red ...........   Passed    2.57 sec
+      Start  9: semaforos_independientes_red
+ 5/17 Test  #9: semaforos_independientes_red .....   Passed    1.90 sec
+      Start  7: simulacion_y_cancelacion
+ 6/17 Test  #7: simulacion_y_cancelacion .........   Passed    0.40 sec
+      Start  5: prueba_cruce_seguro
+ 7/17 Test #10: experimentos_viales ..............   Passed   29.90 sec
+      Start  1: concurrencia_basica
+ 8/17 Test  #5: prueba_cruce_seguro ..............   Passed    0.09 sec
+      Start  2: interseccion_segura
+ 9/17 Test  #1: concurrencia_basica ..............   Passed    0.04 sec
+      Start  4: prueba_fabrica
+10/17 Test  #4: prueba_fabrica ...................   Passed    0.00 sec
+      Start 17: monitor_json
+11/17 Test #17: monitor_json .....................   Passed    0.01 sec
+      Start  3: prueba_configuracion
+12/17 Test  #3: prueba_configuracion .............   Passed    0.00 sec
+      Start  6: politica_adaptativa
+13/17 Test  #2: interseccion_segura ..............   Passed    0.03 sec
+14/17 Test  #6: politica_adaptativa ..............   Passed    0.01 sec
+      Start  8: pausa_real_red
+15/17 Test  #8: pausa_real_red ...................   Passed    1.15 sec
+16/17 Test #11: incidentes_motor .................   Passed   16.63 sec
+17/17 Test #12: avenidas_rotondas_motor ..........   Passed   48.94 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =  48.94 sec

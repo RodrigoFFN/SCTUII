@@ -1,0 +1,102 @@
+SimTrrafic 1.14.0 · Validación completa
+
+Internal ctest changing into directory: /workspace/scratch/b128a81fcb2b/toolchain/editor-build
+Test project /workspace/scratch/b128a81fcb2b/toolchain/editor-build
+      Start 13: avenidas_rotondas_motor
+      Start 11: experimentos_viales
+      Start 44: interfaz_qt_quick_integracion
+      Start 12: incidentes_motor
+ 1/47 Test #12: incidentes_motor ..................   Passed   16.63 sec
+      Start 16: curvas_giros_y_cruces_t
+ 2/47 Test #11: experimentos_viales ...............   Passed   30.08 sec
+      Start 15: doble_sentido_motor
+ 3/47 Test #16: curvas_giros_y_cruces_t ...........   Passed   17.62 sec
+      Start 40: interfaz_curvas_y_cruces_t
+ 4/47 Test #44: interfaz_qt_quick_integracion .....   Passed   41.87 sec
+      Start 31: experimentos_hidpi
+ 5/47 Test #15: doble_sentido_motor ...............   Passed   15.02 sec
+      Start 30: experimentos_interfaz
+ 6/47 Test #40: interfaz_curvas_y_cruces_t ........   Passed   14.58 sec
+      Start 29: interfaz_ihc_hidpi
+ 7/47 Test #13: avenidas_rotondas_motor ...........   Passed   48.94 sec
+      Start 28: interfaz_ihc
+ 8/47 Test #29: interfaz_ihc_hidpi ................   Passed    4.85 sec
+      Start 38: doble_sentido_interfaz
+ 9/47 Test #28: interfaz_ihc ......................   Passed    4.78 sec
+      Start 36: inspeccion_vehiculos
+10/47 Test #31: experimentos_hidpi ................   Passed   11.95 sec
+      Start 27: curvas_superficie_hidpi
+11/47 Test #30: experimentos_interfaz .............   Passed   11.90 sec
+      Start 42: interfaz_editor_mapas
+12/47 Test #27: curvas_superficie_hidpi ...........   Passed    5.22 sec
+      Start 26: curvas_superficie_visual
+13/47 Test #36: inspeccion_vehiculos ..............   Passed    8.74 sec
+      Start 14: cruces_compatibles
+14/47 Test #38: doble_sentido_interfaz ............   Passed    9.27 sec
+      Start 25: rotonda_velocidad_hidpi
+15/47 Test #26: curvas_superficie_visual ..........   Passed    5.44 sec
+      Start 24: rotonda_velocidad_interfaz
+16/47 Test #25: rotonda_velocidad_hidpi ...........   Passed    4.33 sec
+      Start 34: avenidas_rotondas_interfaz
+17/47 Test #42: interfaz_editor_mapas .............   Passed   11.67 sec
+      Start 46: controlador_qt_quick
+18/47 Test #24: rotonda_velocidad_interfaz ........   Passed    4.25 sec
+      Start  8: velocidad_reloj_y_motores
+19/47 Test #14: cruces_compatibles ................   Passed    7.55 sec
+      Start 39: doble_sentido_hidpi
+20/47 Test  #8: velocidad_reloj_y_motores .........   Passed    2.03 sec
+      Start 43: editor_mapas_hidpi
+21/47 Test #39: doble_sentido_hidpi ...............   Passed    2.70 sec
+      Start 41: interfaz_curvas_hidpi
+22/47 Test #34: avenidas_rotondas_interfaz ........   Passed    5.49 sec
+      Start 37: inspeccion_vehiculos_hidpi
+23/47 Test #43: editor_mapas_hidpi ................   Passed    2.97 sec
+      Start 33: incidentes_hidpi
+24/47 Test #46: controlador_qt_quick ..............   Passed    5.85 sec
+      Start 35: avenidas_rotondas_hidpi
+25/47 Test #37: inspeccion_vehiculos_hidpi ........   Passed    2.36 sec
+      Start 17: mapas_y_simulacion_red
+26/47 Test #41: interfaz_curvas_hidpi .............   Passed    2.42 sec
+      Start  9: pausa_real_red
+27/47 Test #33: incidentes_hidpi ..................   Passed    1.96 sec
+      Start 10: semaforos_independientes_red
+28/47 Test  #9: pausa_real_red ....................   Passed    1.15 sec
+      Start 45: interfaz_qt_quick_hidpi
+29/47 Test #35: avenidas_rotondas_hidpi ...........   Passed    1.78 sec
+      Start 47: interfaz_qt_quick_smoke
+30/47 Test #45: interfaz_qt_quick_hidpi ...........   Passed    1.26 sec
+      Start 22: editor_mapas_json_y_controlador
+31/47 Test #10: semaforos_independientes_red ......   Passed    1.90 sec
+      Start 32: incidentes_interfaz
+32/47 Test #17: mapas_y_simulacion_red ............   Passed    2.57 sec
+      Start  7: simulacion_y_cancelacion
+33/47 Test #47: interfaz_qt_quick_smoke ...........   Passed    1.59 sec
+      Start 21: editor_dibujo_y_semaforos
+34/47 Test #21: editor_dibujo_y_semaforos .........   Passed    0.16 sec
+      Start  5: prueba_cruce_seguro
+35/47 Test  #7: simulacion_y_cancelacion ..........   Passed    0.39 sec
+      Start  1: concurrencia_basica
+36/47 Test  #1: concurrencia_basica ...............   Passed    0.04 sec
+      Start  2: interseccion_segura
+37/47 Test  #5: prueba_cruce_seguro ...............   Passed    0.09 sec
+      Start 19: avenidas_rotondas_editor
+38/47 Test  #2: interseccion_segura ...............   Passed    0.04 sec
+      Start 20: doble_sentido_editor
+39/47 Test #19: avenidas_rotondas_editor ..........   Passed    0.04 sec
+      Start 23: vehiculos_qt_quick
+40/47 Test #20: doble_sentido_editor ..............   Passed    0.04 sec
+      Start 18: monitor_json
+41/47 Test #23: vehiculos_qt_quick ................   Passed    0.02 sec
+42/47 Test #18: monitor_json ......................   Passed    0.00 sec
+      Start  4: prueba_fabrica
+      Start  3: prueba_configuracion
+43/47 Test  #4: prueba_fabrica ....................   Passed    0.00 sec
+      Start  6: politica_adaptativa
+44/47 Test  #3: prueba_configuracion ..............   Passed    0.00 sec
+45/47 Test  #6: politica_adaptativa ...............   Passed    0.00 sec
+46/47 Test #22: editor_mapas_json_y_controlador ...   Passed    0.99 sec
+47/47 Test #32: incidentes_interfaz ...............   Passed    3.18 sec
+
+100% tests passed, 0 tests failed out of 47
+
+Total Test time (real) =  80.77 sec
