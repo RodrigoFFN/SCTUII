@@ -5,10 +5,11 @@ Item {
     required property bool bus
     required property int identifier
     property bool stopped: false
+    property bool damaged: false
     property color directionColor: "#267e78"
     width: bus ? 28 : 25
     height: bus ? 60 : 44
-    readonly property color paint: bus ? ["#d6bd7c","#e1cf98"][identifier%2] : [directionColor,Qt.lighter(directionColor,1.40),"#d7ded8",Qt.lighter(directionColor,1.15)][identifier%4]
+    readonly property color paint: damaged ? "#bd4f42" : bus ? ["#d6bd7c","#e1cf98"][identifier%2] : [directionColor,Qt.lighter(directionColor,1.40),"#d7ded8",Qt.lighter(directionColor,1.15)][identifier%4]
     Behavior on opacity { NumberAnimation { duration: 100 } }
     // La parte delantera del dibujo apunta hacia arriba.
     Repeater {
@@ -41,5 +42,10 @@ Item {
             x: index%2 ? car.width-7 : 4; y: index<2 ? 2 : car.height-4
             width: 3; height: 2; radius: 0.6; color: index<2?"#fff7d8":(car.stopped?"#f07860":"#ad473d")
         }
+    }
+    Item {
+        anchors.centerIn:parent;visible:car.damaged;width:16;height:16
+        Rectangle {anchors.centerIn:parent;width:16;height:3;rotation:45;color:"#fff2df"}
+        Rectangle {anchors.centerIn:parent;width:16;height:3;rotation:-45;color:"#fff2df"}
     }
 }

@@ -6,8 +6,20 @@ Rectangle {
     id: root
     required property var design
     property bool reducedMotion: false
+    property bool showLabels:true
+    property bool legendVisible:false
     color: design.panel; border.color: design.border; radius: 4
     onReducedMotionChanged: simulation.setReducedMotion(reducedMotion)
+    Popup {id:classicLayers;x:Math.max(8,root.width-260);y:44;width:248;padding:12;focus:true
+        background:Rectangle{color:root.design.panel;border.color:root.design.strongBorder;radius:4}
+        contentItem:ColumnLayout {
+            spacing:8
+            UiCheckBox {design:root.design;text:"Etiquetas de orientación";checked:root.showLabels;onClicked:root.showLabels=checked}
+            UiCheckBox {design:root.design;text:"Zona crítica";checked:zone.checked;onClicked:zone.checked=checked}
+            UiButton {design:root.design;variant:"ghost";text:root.legendVisible?"− Leyenda":"+ Leyenda";Layout.fillWidth:true;onClicked:root.legendVisible=!root.legendVisible}
+            Label {visible:root.legendVisible;text:"N/S · norte / sur\nE/O · este / oeste\nVerde · paso permitido\nRojo · espera";color:root.design.text;font.pixelSize:12}
+        }
+    }
     ColumnLayout {
         anchors.fill: parent; anchors.margins: 1; spacing: 0
         RowLayout {
@@ -15,6 +27,7 @@ Rectangle {
             Label { text: "Intersección"; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.design.text }
             Label { text: "01 / DOS EJES"; font.pixelSize: 9; font.letterSpacing: 1; color: root.design.muted; visible: root.width>620 }
             Item { Layout.fillWidth: true }
+            UiButton {objectName:"classicLayersButton";design:root.design;text:"Capas";onClicked:classicLayers.open();tooltipText:"Etiquetas, zona crítica y leyenda"}
             UiCheckBox { id: zone; design: root.design; text: "Zona crítica"; checked: false; Accessible.name: "Mostrar límite de la zona crítica" }
         }
         Rectangle {
@@ -106,10 +119,10 @@ Rectangle {
                 RoadArrow { x: world.cx-174; y: world.cy+19; rotation: 90 }
                 RoadArrow { x: world.cx-46; y: world.cy+154; rotation: 180 }
                 RoadArrow { x: world.cx+162; y: world.cy+19; rotation: 90 }
-                Label { x: world.cx+23; y: 15; text: "N"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
-                Label { x: world.cx+23; y: world.height-32; text: "S"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
-                Label { x: 16; y: world.cy-45; text: "O"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
-                Label { x: world.width-28; y: world.cy-45; text: "E"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
+                Label { visible:root.showLabels; x: world.cx+23; y: 15; text: "N"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
+                Label { visible:root.showLabels; x: world.cx+23; y: world.height-32; text: "S"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
+                Label {visible:root.showLabels;x:16;y:world.cy-45; text: "O"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
+                Label { visible:root.showLabels; x: world.width-28; y: world.cy-45; text: "E"; color: "#e1e8e3"; font.pixelSize: 13; font.weight: Font.DemiBold }
                 TrafficLight { x: world.cx-103; y: world.cy-132; green: simulation.status.phase==="ns"; design: root.design; z: 3 }
                 TrafficLight { x: world.cx-126; y: world.cy+87; rotation: -90; green: simulation.status.phase==="eo"; design: root.design; z: 3 }
                 Repeater {
