@@ -4,7 +4,14 @@ import QtQuick.Controls
 CheckBox {
     id: control
     required property var design
-    implicitHeight: 28; spacing: 7; padding: 0; hoverEnabled: true
+    property string tooltipText: enabled ? Accessible.name : "Detén la simulación para cambiar este ajuste."
+    UiDisabledHint {target:control}
+    activeFocusOnTab: true
+    Accessible.description: tooltipText
+    ToolTip.visible: hovered && tooltipText.length > 0
+    ToolTip.text: tooltipText
+    ToolTip.delay: 500
+    implicitHeight: design.controlHeight; spacing: 7; padding: 0; hoverEnabled: true
     indicator: Rectangle {
         implicitWidth: 16; implicitHeight: 16
         x: control.leftPadding; y: (control.height-height)/2; radius: 3
@@ -18,7 +25,7 @@ CheckBox {
         }
     }
     contentItem: Text {
-        text: control.text; font.pixelSize: 11
+        text: control.text; font.pixelSize: 12
         leftPadding: control.indicator.width+control.spacing
         color: control.enabled ? control.design.muted : control.design.disabledText
         verticalAlignment: Text.AlignVCenter

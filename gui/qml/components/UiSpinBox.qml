@@ -4,6 +4,14 @@ import QtQuick.Controls
 SpinBox {
     id: control
     required property var design
+    property bool milliseconds: false
+    property string tooltipText: !enabled ? "Detén la simulación para cambiar este ajuste." : milliseconds ? value + " ms = " + (value/1000).toLocaleString(Qt.locale(), 'f', value % 1000 === 0 ? 0 : 2) + " s" : Accessible.name
+    UiDisabledHint {target:control}
+    activeFocusOnTab: true
+    Accessible.description: tooltipText
+    ToolTip.visible: hovered && tooltipText.length > 0
+    ToolTip.text: tooltipText
+    ToolTip.delay: 500
     implicitWidth: 126; implicitHeight: design.controlHeight
     editable: true; wheelEnabled: activeFocus; hoverEnabled: true
     leftPadding: 26; rightPadding: 26

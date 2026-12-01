@@ -4,6 +4,13 @@ import QtQuick.Controls
 ComboBox {
     id: control
     required property var design
+    property string tooltipText: enabled ? Accessible.name : "Detén la simulación para cambiar este ajuste."
+    UiDisabledHint {target:control}
+    activeFocusOnTab: true
+    Accessible.description: tooltipText
+    ToolTip.visible: hovered && tooltipText.length > 0
+    ToolTip.text: tooltipText
+    ToolTip.delay: 500
     implicitHeight: design.controlHeight
     leftPadding: 10; rightPadding: 28
     hoverEnabled: true; font.pixelSize: 13
@@ -28,17 +35,17 @@ ComboBox {
         required property var modelData
         width: control.width; height: 34
         highlighted: control.highlightedIndex === index
-        contentItem: Text { text: modelData; color: control.design.text; font: control.font; verticalAlignment: Text.AlignVCenter }
+        contentItem: Text { text: control.textAt(index); color: control.design.text; font: control.font; verticalAlignment: Text.AlignVCenter }
         background: Rectangle { color: parent.highlighted ? control.design.accentLight : control.design.panel }
     }
     popup: Popup {
         y: control.height+3; width: control.width; padding: 4
-        implicitHeight: contentItem.implicitHeight+8
+        implicitHeight: Math.min(320, contentItem.implicitHeight)+8
         contentItem: ListView {
             implicitHeight: contentHeight; clip: true
             model: control.popup.visible ? control.delegateModel : null
             currentIndex: control.highlightedIndex
-            ScrollIndicator.vertical: ScrollIndicator {}
+            ScrollBar.vertical: ScrollBar { policy: parent.contentHeight > parent.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         }
         background: Rectangle { color: control.design.panel; border.color: control.design.strongBorder; radius: control.design.radius }
     }
